@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Secret For You ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+overflow:hidden;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ffb6c1,#ff69b4,#b19cd9,#89cff0);
+background-size:400% 400%;
+animation:bg 15s ease infinite;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* Floating hearts */
+
+.heart{
+position:absolute;
+font-size:25px;
+animation:float linear infinite;
+pointer-events:none;
+opacity:.8;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh) scale(.5);
+opacity:0;
+}
+20%{opacity:1;}
+100%{
+transform:translateY(-120px) scale(1.6);
+opacity:0;
+}
+}
+
+/* Pages */
+
+.page{
+position:absolute;
+width:360px;
+height:500px;
+display:flex;
+justify-content:center;
+align-items:center;
+transition:1s;
+}
+
+/* Envelope */
+
+.envelope{
+position:relative;
+width:320px;
+height:220px;
+background:#ffe4e1;
+border-radius:12px;
+cursor:pointer;
+box-shadow:0 20px 40px rgba(0,0,0,.25);
+transition:.5s;
+}
+
+.envelope:hover{
+transform:scale(1.03);
+}
+
+.bottom{
+position:absolute;
+bottom:0;
+width:100%;
+height:100%;
+background:#ffd6dc;
+clip-path:polygon(0 100%,50% 55%,100% 100%);
+}
+
+.left{
+position:absolute;
+left:0;
+width:50%;
+height:100%;
+background:#ffc8d2;
+clip-path:polygon(0 0,100% 50%,0 100%);
+}
+
+.right{
+position:absolute;
+right:0;
+width:50%;
+height:100%;
+background:#ffc8d2;
+clip-path:polygon(100% 0,0 50%,100% 100%);
+}
+
+.flap{
+position:absolute;
+top:0;
+width:100%;
+height:100%;
+background:#ffb6c1;
+transform-origin:top;
+transition:1s;
+clip-path:polygon(0 0,100% 0,50% 55%);
+z-index:5;
+}
+
+.envelope.open .flap{
+transform:rotateX(180deg);
+}
+
+.label{
+position:absolute;
+width:100%;
+text-align:center;
+top:45%;
+font-size:28px;
+color:#d63384;
+font-weight:bold;
+z-index:2;
+}
+
+.small{
+position:absolute;
+bottom:15px;
+width:100%;
+text-align:center;
+color:#666;
+font-size:14px;
+}
+
+/* Letter */
+
+#letterPage{
+display:none;
+}
+
+.letter{
+width:360px;
+height:500px;
+background:#fffdf8;
+border-radius:15px;
+padding:35px;
+box-shadow:0 25px 45px rgba(0,0,0,.25);
+overflow:auto;
+animation:appear 1.2s;
+}
+
+@keyframes appear{
+from{
+transform:scale(.7);
+opacity:0;
+}
+to{
+transform:scale(1);
+opacity:1;
+}
+}
+
+h1{
+text-align:center;
+color:#ff4081;
+margin-bottom:25px;
+}
+
+.decode{
+font-family:monospace;
+font-size:17px;
+line-height:2;
+background:#f5f5f5;
+padding:15px;
+border-radius:10px;
+word-break:break-word;
+}
+
+button{
+margin-top:20px;
+width:100%;
+padding:14px;
+border:none;
+border-radius:10px;
+background:#ff4081;
+color:white;
+font-size:18px;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+background:#e91e63;
+}
+
+.real{
+display:none;
+margin-top:20px;
+font-size:17px;
+line-height:1.8;
+animation:fade 1s;
+}
+
+@keyframes fade{
+from{opacity:0;}
+to{opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+
+<div id="page1" class="page">
+
+<div class="envelope" onclick="openEnvelope()" id="env">
+
+<div class="flap"></div>
+<div class="left"></div>
+<div class="right"></div>
+<div class="bottom"></div>
+
+<div class="label">
+💌
+<br>
+For You
+</div>
+
+<div class="small">
+Click the envelope
+</div>
+
+</div>
+
+</div>
+
+<!-- PAGE 2 -->
+
+<div id="letterPage" class="page">
+
+<div class="letter">
+
+<h1>Encrypted Love Letter</h1>
+
+<div class="decode" id="cipher">
+01001001 00100000 01101100 01101111 01110110 01100101
+00100000 01111001 01101111 01110101 00101110
+00100000 01000101 01110110 01100101 01110010
+01111001 00100000 01100100 01100001 01111001
+00100000 01110111 01101001 01110100 01101000
+00100000 01111001 01101111 01110101
+00100000 01101001 01110011
+00100000 01101101 01111001
+00100000 01100110 01100001
+01110110 01101111 01110010
+01101001 01110100 01100101
+00100000 01110011 01110100
+01101111 01110010 01111001.
+</div>
+
+<button onclick="decodeLetter()">
+Decode ❤️
+</button>
+
+<div class="real" id="real">
+
+<p>
+My Dearest myisaki
+</p>
+
+<br>
+
+<p>
+Every heartbeat quietly whispers your name.
+You arrived in my life like a sunrise after a long night,
+bringing warmth, laughter, and a happiness I never knew I was missing.
+</p>
+
+<br>
+
+<p>
+If this letter reached your heart,
+then you have already solved its greatest mystery—
+that every word, every smile, and every dream I keep
+has always been about you.
+</p>
+
+<br>
+
+<p style="text-align:center;font-size:22px;color:#ff4081;">
+❤️ Forever Yours ❤️
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function openEnvelope(){
+
+document.getElementById("env").classList.add("open");
+
+setTimeout(()=>{
+
+document.getElementById("page1").style.display="none";
+document.getElementById("letterPage").style.display="flex";
+
+},900);
+
+}
+
+function decodeLetter(){
+
+document.getElementById("cipher").style.display="none";
+document.querySelector("button").style.display="none";
+document.getElementById("real").style.display="block";
+
+}
+
+// Floating hearts
+
+function hearts(){
+
+const h=document.createElement("div");
+
+h.className="heart";
+
+h.innerHTML=["❤️","💕","💖","💘","💗"][Math.floor(Math.random()*5)];
+
+h.style.left=Math.random()*100+"vw";
+
+h.style.fontSize=(15+Math.random()*30)+"px";
+
+h.style.animationDuration=(4+Math.random()*5)+"s";
+
+document.body.appendChild(h);
+
+setTimeout(()=>h.remove(),9000);
+
+}
+
+setInterval(hearts,250);
+
+</script>
+
+</body>
+</html>
